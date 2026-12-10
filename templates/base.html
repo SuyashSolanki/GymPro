@@ -1,0 +1,78 @@
+
+{% load static %}
+
+<!DOCTYPE html>
+<html lang="en">
+
+<head>
+    <meta charset="UTF-8">
+    <meta name="viewport" content="width=device-width, initial-scale=1.0">
+    <title>GymPro | Dashboard</title>
+
+    <link rel="stylesheet" href="{% static 'css/style.css' %}">
+</head>
+
+<body>
+
+    <!-- Sidebar -->
+    <div class="sidebar">
+
+        <h2 class="logo">GYM<span>PRO</span></h2>
+
+        <a href="/" class="menu-item">Dashboard</a>
+
+        <a href="{% url 'member_list' %}" class="menu-item">
+            Members
+        </a>
+
+        <a href="{% url 'membership_list' %}" class="menu-item">
+            Memberships
+        </a>
+
+        <a href="{% url 'payment_list' %}" class="menu-item">
+            Payments
+        </a>
+
+        <a href="{% url 'reports' %}" class="menu-item">
+            Reports
+        </a>
+
+        <a href="{% url 'attendance_list' %}" class="menu-item">
+            Attendance
+        </a>
+
+        <a href="{% url 'attendance_report' %}" class="menu-item">
+    Attendance Report
+</a>
+
+<a href="{% url 'monthly_attendance_report' %}" class="menu-item">
+    Monthly Attendance
+</a>
+
+<a href="{% url 'low_attendance' %}" class="menu-item">
+    Low Attendance Alerts
+</a>
+    </div>
+    <!-- Sidebar End -->
+
+
+    <!-- Main Content -->
+    <div class="main-content">
+
+        <header class="topbar">
+            <h3>Gym Management System</h3>
+            <span>Admin</span>
+        </header>
+
+        <main class="page-content">
+
+            {% block content %}
+            {% endblock %}
+
+        </main>
+
+    </div>
+    <!-- Main Content End -->
+
+</body>
+</html>

@@ -1,0 +1,59 @@
+
+{% extends 'base.html' %}
+
+{% block content %}
+
+<h1>Mark Attendance</h1>
+
+<br>
+
+{% if messages %}
+    {% for message in messages %}
+        <div class="alert-message">
+            {{ message }}
+        </div>
+    {% endfor %}
+{% endif %}
+
+<form method="POST">
+
+    {% csrf_token %}
+
+    <label>Select Member</label>
+
+    <select name="member" required>
+        <option value="">Select Member</option>
+
+        {% for member in members %}
+            <option value="{{ member.id }}">
+                {{ member.name }}
+            </option>
+        {% endfor %}
+
+    </select>
+
+    <br><br>
+
+    <label>Attendance Date</label>
+
+    <input type="date"
+           name="date"
+           value="{{ today|date:'Y-m-d' }}"
+           required>
+
+    <br><br>
+
+    <label>Status</label>
+
+    <select name="status" required>
+        <option value="Present">Present</option>
+        <option value="Absent">Absent</option>
+    </select>
+
+    <br><br>
+
+    <button type="submit">Save Attendance</button>
+
+</form>
+
+{% endblock %}

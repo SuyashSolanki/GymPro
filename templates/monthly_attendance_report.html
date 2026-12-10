@@ -1,0 +1,81 @@
+
+{% extends 'base.html' %}
+
+{% block content %}
+
+<div class="dashboard-header">
+    <div>
+        <h1>Monthly Attendance Report</h1>
+        <p>Month-wise member attendance performance</p>
+    </div>
+
+    <a href="{% url 'attendance_list' %}" class="add-btn">
+        Back to Attendance
+    </a>
+</div>
+
+<form method="GET" class="attendance-filter">
+
+    <div>
+        <label>Select Month</label>
+        <select name="month">
+            {% for number, name in month_choices %}
+                <option value="{{ number }}"
+                    {% if selected_month == number %}selected{% endif %}>
+                    {{ name }}
+                </option>
+            {% endfor %}
+        </select>
+    </div>
+
+    <div>
+        <label>Select Year</label>
+        <input type="number" name="year"
+               value="{{ selected_year }}" min="2000" max="2100">
+    </div>
+
+    <button type="submit" class="add-btn">
+        Generate Report
+    </button>
+
+</form>
+
+<div class="attendance-table-section">
+
+    <h2>Member Attendance Details</h2>
+
+    <div class="table-container">
+        <table class="attendance-table">
+
+            <thead>
+                <tr>
+                    <th>Member Name</th>
+                    <th>Present Days</th>
+                    <th>Absent Days</th>
+                    <th>Total Records</th>
+                    <th>Attendance %</th>
+                </tr>
+            </thead>
+
+            <tbody>
+                {% for member in report_data %}
+                <tr>
+                    <td>{{ member.member__name }}</td>
+                    <td>{{ member.present_days }}</td>
+                    <td>{{ member.absent_days }}</td>
+                    <td>{{ member.total_days }}</td>
+                    <td>{{ member.percentage }}%</td>
+                </tr>
+                {% empty %}
+                <tr>
+                    <td colspan="5">No attendance records for this month.</td>
+                </tr>
+                {% endfor %}
+            </tbody>
+
+        </table>
+    </div>
+
+</div>
+
+{% endblock %}

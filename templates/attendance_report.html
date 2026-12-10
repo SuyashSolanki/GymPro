@@ -1,0 +1,70 @@
+
+{% extends 'base.html' %}
+
+{% block content %}
+
+<div class="dashboard-header">
+    <div>
+        <h1>Attendance Percentage Report</h1>
+        <p>Member-wise attendance performance</p>
+    </div>
+
+    <a href="{% url 'attendance_list' %}" class="add-btn">
+        Back to Attendance
+    </a>
+</div>
+
+<div class="attendance-table-section">
+
+    <h2>Member Attendance Performance</h2>
+
+    <div class="table-container">
+
+        <table class="attendance-table">
+
+            <thead>
+                <tr>
+                    <th>Member Name</th>
+                    <th>Present Days</th>
+                    <th>Recorded Days</th>
+                    <th>Attendance Percentage</th>
+                </tr>
+            </thead>
+
+            <tbody>
+
+                {% for member in report_data %}
+
+                <tr>
+                    <td>{{ member.member__name }}</td>
+
+                    <td>{{ member.present_days }}</td>
+
+                    <td>{{ member.total_days }}</td>
+
+                    <td>
+                        <strong>{{ member.percentage }}%</strong>
+
+                        <progress class="percentage-bar" value="{{ member.percentage }}" max="100">
+                            {{ member.percentage }}%
+                        </progress>
+                    </td>
+                </tr>
+
+                {% empty %}
+
+                <tr>
+                    <td colspan="4">No attendance records found.</td>
+                </tr>
+
+                {% endfor %}
+
+            </tbody>
+
+        </table>
+
+    </div>
+
+</div>
+
+{% endblock %}

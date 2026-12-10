@@ -1,0 +1,50 @@
+
+{% extends 'base.html' %}
+
+{% block content %}
+
+<h1>All Memberships</h1>
+
+<br>
+
+<a href="{% url 'add_membership' %}" class="add-btn">
+    + Add Membership
+</a>
+
+<br><br>
+
+<table width="100%" cellpadding="12">
+
+    <tr>
+        <th>ID</th>
+        <th>Member Name</th>
+        <th>Mobile</th>
+        <th>Plan</th>
+        <th>Amount</th>
+        <th>Start Date</th>
+        <th>End Date</th>
+    </tr>
+
+    {% for item in memberships %}
+
+    <tr>
+        <td>{{ item.id }}</td>
+        <td>{{ item.member.name }}</td>
+        <td>{{ item.member.mobile }}</td>
+        <td>{{ item.plan }}</td>
+        <td>₹{{ item.amount }}</td>
+        <td>{{ item.start_date }}</td>
+        <td>{{ item.end_date }}</td>
+    </tr>
+
+    {% empty %}
+
+    <tr>
+        <td colspan="7">No Membership Found</td>
+    </tr>
+
+    {% endfor %}
+
+</table>
+
+{% endblock %}

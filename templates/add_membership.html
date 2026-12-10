@@ -1,0 +1,66 @@
+
+{% extends 'base.html' %}
+
+{% block content %}
+
+<h1>Add Membership</h1>
+<p>Assign a membership plan to a gym member</p>
+
+<br>
+
+{% if error %}
+<p style="color:red;">{{ error }}</p>
+{% endif %}
+
+<form method="POST">
+    {% csrf_token %}
+
+    <label>Select Member</label>
+
+    <select name="member" required>
+        <option value="">Select Member</option>
+
+        {% for member in members %}
+        <option value="{{ member.id }}">
+            {{ member.name }} - {{ member.mobile }}
+        </option>
+        {% endfor %}
+
+    </select>
+
+    <br><br>
+
+    <label>Membership Plan</label>
+
+    <select name="plan" required>
+        <option value="">Select Plan</option>
+        <option value="Monthly">Monthly</option>
+        <option value="Quarterly">Quarterly</option>
+        <option value="Half Yearly">Half Yearly</option>
+        <option value="Yearly">Yearly</option>
+    </select>
+
+    <br><br>
+
+    <label>Amount</label>
+    <input type="number" name="amount" placeholder="Enter amount" min="0.01" step="0.01" required>
+
+    <br><br>
+
+    <label>Start Date</label>
+    <input type="date" name="start_date" required>
+
+    <br><br>
+
+    <label>End Date</label>
+    <input type="date" name="end_date" required>
+
+    <br><br>
+
+    <button type="submit" class="add-btn">
+        Save Membership
+    </button>
+
+</form>
+
+{% endblock %}

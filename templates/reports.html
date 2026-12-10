@@ -1,0 +1,161 @@
+
+
+{% extends 'base.html' %}
+
+{% block content %}
+
+
+
+
+<div class="reports-page">
+
+    <h1>Gym Reports</h1>
+    <p class="report-subtitle">Gym collection and payment details</p>
+
+    <div class="report-cards">
+
+        <div class="report-card">
+            <h3>Total Collection</h3>
+            <h2>₹{{ total_collection }}</h2>
+            <p>All paid payments</p>
+        </div>
+
+        <div class="report-card">
+            <h3>Pending Amount</h3>
+            <h2>₹{{ pending_amount }}</h2>
+            <p>Payments to be collected</p>
+        </div>
+
+        <div class="report-card">
+            <h3>This Month Collection</h3>
+            <h2>₹{{ current_month_collection }}</h2>
+            <p>Current month paid amount</p>
+        </div>
+
+    </div>
+
+    <div class="report-table-section">
+
+
+
+<div class="revenue-chart-section">
+
+    <h2>Monthly Revenue</h2>
+    <p>Month-wise paid collection report</p>
+
+    <div class="chart-container">
+        <canvas id="revenueChart"></canvas>
+    </div>
+
+</div>
+
+{{ chart_labels|json_script:"chart-labels" }}
+{{ chart_values|json_script:"chart-values" }}
+
+<script src="https://cdn.jsdelivr.net/npm/chart.js"></script>
+
+<script>
+    const labels = JSON.parse(
+        document.getElementById('chart-labels').textContent
+    );
+
+    const values = JSON.parse(
+        document.getElementById('chart-values').textContent
+    );
+
+    const ctx = document.getElementById('revenueChart');
+
+    new Chart(ctx, {
+        type: 'bar',
+
+        data: {
+            labels: labels,
+
+            datasets: [{
+                label: 'Monthly Revenue (₹)',
+                data: values,
+                backgroundColor: '#84cc16',
+                borderRadius: 6
+            }]
+        },
+
+        options: {
+            responsive: true,
+
+            scales: {
+                y: {
+                    beginAtZero: true
+                }
+            }
+        }
+    });
+</script>
+
+
+        <h2>Payment History</h2>
+
+        <form method="GET" class="report-filter">
+
+    <div>
+        <label>From Date</label>
+        <input type="date" name="from_date"
+               value="{{ from_date }}">
+    </div>
+
+    <a href="{% url 'download_report' %}?from_date={{ from_date|default:'' }}&to_date={{ to_date|default:'' }}" class="add-btn">
+    Download PDF
+</a>
+    <div>
+        <label>To Date</label>
+        <input type="date" name="to_date"
+               value="{{ to_date }}">
+    </div>
+
+    <button type="submit">Apply Filter</button>
+
+    <a href="{% url 'reports' %}">Reset</a>
+
+</form>
+
+        <div class="table-container">
+            <table class="report-table">
+                <thead>
+                    <tr>
+                        <th>Member</th>
+                        <th>Plan</th>
+                        <th>Amount</th>
+                        <th>Date</th>
+                        <th>Method</th>
+                        <th>Status</th>
+                    </tr>
+                </thead>
+
+                <tbody>
+                    {% for payment in payments %}
+                    <tr>
+                        <td>{{ payment.membership.member.name }}</td>
+                        <td>{{ payment.membership.plan }}</td>
+                        <td>₹{{ payment.amount }}</td>
+                        <td>{{ payment.payment_date }}</td>
+                        <td>{{ payment.payment_method }}</td>
+                        <td>
+                            <span class="payment-status">
+                                {{ payment.status }}
+                            </span>
+                        </td>
+                    </tr>
+                    {% empty %}
+                    <tr>
+                        <td colspan="6">No payment records found.</td>
+                    </tr>
+                    {% endfor %}
+                </tbody>
+            </table>
+        </div>
+
+    </div>
+
+</div>
+
+{% endblock %}
+

@@ -1,0 +1,67 @@
+
+{% extends 'base.html' %}
+
+{% block content %}
+
+<div class="dashboard-header">
+    <div>
+        <h1>Low Attendance Alerts</h1>
+        <p>Members having less than 75% attendance</p>
+    </div>
+
+    <a href="{% url 'attendance_list' %}" class="add-btn">
+        Back to Attendance
+    </a>
+</div>
+
+<div class="attendance-table-section">
+
+    <h2>Members Requiring Attention</h2>
+
+    <div class="table-container">
+
+        <table class="attendance-table">
+
+            <thead>
+                <tr>
+                    <th>Member Name</th>
+                    <th>Present Days</th>
+                    <th>Total Days</th>
+                    <th>Attendance</th>
+                </tr>
+            </thead>
+
+            <tbody>
+
+                {% for member in low_members %}
+
+                <tr>
+                    <td>{{ member.member__name }}</td>
+                    <td>{{ member.present_days }}</td>
+                    <td>{{ member.total_days }}</td>
+                    <td>
+                        <span class="absent-badge">
+                            {{ member.percentage }}%
+                        </span>
+                    </td>
+                </tr>
+
+                {% empty %}
+
+                <tr>
+                    <td colspan="4">
+                        No members have low attendance!
+                    </td>
+                </tr>
+
+                {% endfor %}
+
+            </tbody>
+
+        </table>
+
+    </div>
+
+</div>
+
+{% endblock %}

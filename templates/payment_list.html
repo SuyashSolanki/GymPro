@@ -1,0 +1,53 @@
+
+
+{% extends 'base.html' %}
+
+{% block content %}
+
+<h1>Payments Management</h1>
+
+<p>Manage all gym payments here.</p>
+
+<br>
+
+<a href="{% url 'add_payment' %}" class="add-btn">
+    + Collect Payment
+</a>
+
+<br><br>
+
+<table width="100%" cellpadding="12">
+
+    <tr>
+        <th>ID</th>
+        <th>Member</th>
+        <th>Plan</th>
+        <th>Amount</th>
+        <th>Date</th>
+        <th>Method</th>
+        <th>Status</th>
+    </tr>
+
+    {% for payment in payments %}
+
+    <tr>
+        <td>{{ payment.id }}</td>
+        <td>{{ payment.membership.member.name }}</td>
+        <td>{{ payment.membership.plan }}</td>
+        <td>₹{{ payment.amount }}</td>
+        <td>{{ payment.payment_date }}</td>
+        <td>{{ payment.payment_method }}</td>
+        <td>{{ payment.status }}</td>
+    </tr>
+
+    {% empty %}
+
+    <tr>
+        <td colspan="7">No Payments Found</td>
+    </tr>
+
+    {% endfor %}
+
+</table>
+
+{% endblock %}

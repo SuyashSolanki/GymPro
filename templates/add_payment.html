@@ -1,0 +1,72 @@
+
+{% extends 'base.html' %}
+
+{% block content %}
+
+<h1>Collect Payment</h1>
+<p>Enter payment details</p>
+
+<br>
+
+{% if error %}
+<p style="color:red;">{{ error }}</p>
+{% endif %}
+
+<form method="POST">
+    {% csrf_token %}
+
+    <label>Select Membership</label>
+
+    <select name="membership" required>
+        <option value="">Select Membership</option>
+
+        {% for item in memberships %}
+        <option value="{{ item.id }}">
+            {{ item.member.name }} - {{ item.plan }}
+        </option>
+        {% endfor %}
+
+    </select>
+
+    <br><br>
+
+    <label>Amount</label>
+    <input type="number" name="amount"
+           placeholder="Enter amount"
+           min="0.01" step="0.01" required>
+
+    <br><br>
+
+    <label>Payment Date</label>
+    <input type="date" name="payment_date" required>
+
+    <br><br>
+
+    <label>Payment Method</label>
+
+    <select name="payment_method" required>
+        <option value="">Select Method</option>
+        <option value="Cash">Cash</option>
+        <option value="UPI">UPI</option>
+        <option value="Card">Card</option>
+    </select>
+
+    <br><br>
+
+    <label>Payment Status</label>
+
+    <select name="status" required>
+        <option value="">Select Status</option>
+        <option value="Paid">Paid</option>
+        <option value="Pending">Pending</option>
+    </select>
+
+    <br><br>
+
+    <button type="submit" class="add-btn">
+        Save Payment
+    </button>
+
+</form>
+
+{% endblock %}
