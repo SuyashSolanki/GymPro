@@ -13,48 +13,49 @@
 </head>
 
 <body>
+<!-- Mobile Header -->
+<div class="mobile-header">
+    <button class="menu-toggle" onclick="toggleSidebar()">
+        ☰
+    </button>
+
+    <h2 class="mobile-logo">GYM<span>PRO</span></h2>
+</div>
+
+
+    <!-- Overlay -->
+    <div class="sidebar-overlay" id="sidebarOverlay" onclick="toggleSidebar()"></div>
 
     <!-- Sidebar -->
-    <div class="sidebar">
+    <div class="sidebar" id="sidebar">
 
         <h2 class="logo">GYM<span>PRO</span></h2>
 
         <a href="/" class="menu-item">Dashboard</a>
 
-        <a href="{% url 'member_list' %}" class="menu-item">
-            Members
-        </a>
+        <a href="{% url 'member_list' %}" class="menu-item">Members</a>
 
-        <a href="{% url 'membership_list' %}" class="menu-item">
-            Memberships
-        </a>
+        <a href="{% url 'membership_list' %}" class="menu-item">Memberships</a>
 
-        <a href="{% url 'payment_list' %}" class="menu-item">
-            Payments
-        </a>
+        <a href="{% url 'payment_list' %}" class="menu-item">Payments</a>
 
-        <a href="{% url 'reports' %}" class="menu-item">
-            Reports
-        </a>
+        <a href="{% url 'reports' %}" class="menu-item">Reports</a>
 
-        <a href="{% url 'attendance_list' %}" class="menu-item">
-            Attendance
-        </a>
+        <a href="{% url 'attendance_list' %}" class="menu-item">Attendance</a>
 
         <a href="{% url 'attendance_report' %}" class="menu-item">
-    Attendance Report
-</a>
+            Attendance Report
+        </a>
 
-<a href="{% url 'monthly_attendance_report' %}" class="menu-item">
-    Monthly Attendance
-</a>
+        <a href="{% url 'monthly_attendance_report' %}" class="menu-item">
+            Monthly Attendance
+        </a>
 
-<a href="{% url 'low_attendance' %}" class="menu-item">
-    Low Attendance Alerts
-</a>
+        <a href="{% url 'low_attendance' %}" class="menu-item">
+            Low Attendance Alerts
+        </a>
+
     </div>
-    <!-- Sidebar End -->
-
 
     <!-- Main Content -->
     <div class="main-content">
@@ -72,7 +73,15 @@
         </main>
 
     </div>
-    <!-- Main Content End -->
+
+    <!-- Mobile Menu Script -->
+    <script>
+    function toggleSidebar() {
+        document.getElementById("sidebar").classList.toggle("active");
+        document.getElementById("sidebarOverlay").classList.toggle("active");
+        document.body.classList.toggle("menu-open");
+    }
+</script>
 
 </body>
 </html>
